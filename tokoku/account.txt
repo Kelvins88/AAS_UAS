@@ -1,0 +1,5 @@
+admin@tokoku.test
+pegawai@tokoku.test
+customer@tokoku.test
+
+password : Passw0rd!23

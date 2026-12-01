@@ -1,0 +1,3 @@
+<table class="w-full text-sm"><tr class="text-left border-b"><th>Barang</th><th>Kategori</th><th>Harga</th><th>Stok</th><th>Qty</th></tr>
+@foreach($products as $p)<tr class="border-b"><td>{{ $p->name }}</td><td>{{ $p->category->name }}</td><td>{{ number_format($p->price,0,',','.') }}</td><td>{{ $p->stock }}</td>
+<td><input type="number" name="items[{{ $p->id }}]" min="0" max="{{ $p->stock }}" value="{{ old('items.'.$p->id,0) }}" class="w-20 border rounded"></td></tr>@endforeach</table>
