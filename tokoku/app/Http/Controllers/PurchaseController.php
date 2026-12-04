@@ -21,7 +21,7 @@ class PurchaseController extends Controller {
             $total = 0;
             foreach ($rows as $pid => $i) {
                 $prod = Product::lockForUpdate()->findOrFail($pid);
-                $qty = (int)$i['qty']; $price = (int)($i['price'] ?? 0);
+                $qty = (int)$i['qty']; $price = (int)($i['price'] ?? $prod->buy_price);
                 $p->items()->create(['product_id'=>$prod->id, 'qty'=>$qty, 'price'=>$price]);
                 $prod->increment('stock', $qty);
                 $prod->update(['buy_price' => $price]);

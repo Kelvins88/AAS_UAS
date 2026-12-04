@@ -1,13 +1,32 @@
-<x-box>
-<form method="POST" enctype="multipart/form-data" action="{{ $item->exists ? route('products.update',$item) : route('products.store') }}" class="space-y-3 max-w-xl">
-@csrf @if($item->exists) @method('PUT') @endif
-<select name="category_id" class="w-full border rounded">@foreach($cats as $c)<option value="{{ $c->id }}" @selected(old('category_id',$item->category_id)==$c->id)>{{ $c->name }}</option>@endforeach</select>
-<input name="name" value="{{ old('name',$item->name) }}" placeholder="Nama barang" class="w-full border rounded" required>
-<input name="price" type="number" min="0" value="{{ old('price',$item->price) }}" placeholder="Harga jual" class="w-full border rounded" required>
-<input name="buy_price" type="number" min="0" value="{{ old('buy_price',$item->buy_price ?? 0) }}" placeholder="Harga beli" class="w-full border rounded" required>
-<input name="stock" type="number" min="0" value="{{ old('stock',$item->stock ?? 0) }}" placeholder="Stok" class="w-full border rounded" required>
-@if($item->image)<img src="{{ asset('storage/'.$item->image) }}" class="h-20">@endif
-<input type="file" name="image" accept="image/png,image/jpeg">
-<button class="px-4 py-2 bg-gray-800 text-white rounded">Simpan</button>
-</form>
+<x-box :title="$item->exists ? 'Edit Barang' : 'Tambah Barang'">
+    <form method="POST" enctype="multipart/form-data" action="{{ $item->exists ? route('products.update',$item) : route('products.store') }}" class="card grid max-w-3xl gap-5 md:grid-cols-3">
+        @csrf @if($item->exists) @method('PUT') @endif
+        <div class="space-y-4 md:col-span-2">
+            <div>
+                <label class="label" for="name">Nama barang</label>
+                <input id="name" name="name" value="{{ old('name',$item->name) }}" maxlength="120" class="input" required>
+            </div>
+            <div>
+                <label class="label" for="category_id">Kategori</label>
+                <select id="category_id" name="category_id" class="input" required>
+                    @foreach($cats as $c)<option value="{{ $c->id }}" @selected(old('category_id',$item->category_id)==$c->id)>{{ $c->name }}</option>@endforeach
+                </select>
+            </div>
+            <div class="grid grid-cols-3 gap-3">
+                <div><label class="label" for="price">Harga jual</label><input id="price" name="price" type="number" min="0" value="{{ old('price',$item->price) }}" class="input" required></div>
+                <div><label class="label" for="buy_price">Harga beli</label><input id="buy_price" name="buy_price" type="number" min="0" value="{{ old('buy_price',$item->buy_price ?? 0) }}" class="input" required></div>
+                <div><label class="label" for="stock">Stok</label><input id="stock" name="stock" type="number" min="0" value="{{ old('stock',$item->stock ?? 0) }}" class="input" required></div>
+            </div>
+        </div>
+        <div>
+            <label class="label">Gambar barang</label>
+            <img id="img-preview" src="{{ $item->image ? asset('storage/'.$item->image) : '' }}" alt="" class="{{ $item->image ? '' : 'hidden' }} mb-3 aspect-square w-full rounded-lg border object-cover">
+            <input type="file" name="image" accept="image/png,image/jpeg" data-preview="img-preview" class="input-file">
+            <p class="hint">JPG/PNG, maks. 2 MB</p>
+        </div>
+        <div class="flex gap-2 md:col-span-3">
+            <button class="btn-primary">Simpan</button>
+            <a href="{{ route('products.index') }}" class="btn-light">Batal</a>
+        </div>
+    </form>
 </x-box>

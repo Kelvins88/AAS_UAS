@@ -22,7 +22,7 @@ class PaymentController extends Controller {
     }
     public function verify(Request $r, Payment $payment) {   // staff
         $d = $r->validate(['action' => ['required', Rule::in(['terima','tolak'])]]);
-        abort_if($payment->status !== 'menunggu', 422);
+        abort_if($payment->status !== 'menunggu' || $payment->sale->status === 'batal', 422);
         $ok = $d['action'] === 'terima';
         $payment->update(['status' => $ok ? 'diterima' : 'ditolak']);
         $payment->sale->update(['payment_status' => $ok ? 'lunas' : 'belum']);

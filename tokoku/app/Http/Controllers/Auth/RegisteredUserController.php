@@ -36,11 +36,15 @@ class RegisteredUserController extends Controller
             'password' => ['required', 'confirmed', Rules\Password::defaults()],
         ]);
 
-        $user = User::create([
+        // A01: role TIDAK diambil dari input; register publik selalu jadi customer
+        $user = new User([
             'name' => $request->name,
             'email' => $request->email,
-            'password' => Hash::make($request->password),
+            'password' => $request->password, // di-hash otomatis oleh cast 'hashed'
         ]);
+        $user->role = 'customer';
+        $user->is_active = true;
+        $user->save();
 
         event(new Registered($user));
 

@@ -1,3 +1,11 @@
-<table class="w-full text-sm"><tr class="text-left border-b"><th>Barang</th><th>Harga</th><th>Qty</th><th>Subtotal</th></tr>
-@foreach($sale->items as $i)<tr class="border-b"><td>{{ $i->product->name }}</td><td>{{ number_format($i->price,0,',','.') }}</td><td>{{ $i->qty }}</td><td>{{ number_format($i->price*$i->qty,0,',','.') }}</td></tr>@endforeach</table>
-<p class="font-bold mt-2">Total: Rp {{ number_format($sale->total,0,',','.') }}</p>
+<div class="table-wrap">
+<table class="table">
+    <thead><tr><th>Barang</th><th class="num">Harga</th><th class="num">Qty</th><th class="num">Subtotal</th></tr></thead>
+    <tbody>
+    @foreach($sale->items as $i)
+        <tr><td>{{ $i->product->name }}</td><td class="num">Rp {{ number_format($i->price,0,',','.') }}</td><td class="num">{{ $i->qty }}</td><td class="num">Rp {{ number_format($i->price*$i->qty,0,',','.') }}</td></tr>
+    @endforeach
+    </tbody>
+    <tfoot><tr class="bg-gray-50"><td colspan="3" class="num font-semibold">Total</td><td class="num text-base font-bold">Rp {{ number_format($sale->total,0,',','.') }}</td></tr></tfoot>
+</table>
+</div>
