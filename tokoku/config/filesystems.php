@@ -33,7 +33,7 @@ return [
         'local' => [
             'driver' => 'local',
             'root' => storage_path('app/private'),
-            'serve' => false, // bukti bayar hanya lewat PaymentController@proof (cek hak akses)
+            'serve' => false,
             'throw' => false,
             'report' => false,
         ],

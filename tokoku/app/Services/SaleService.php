@@ -16,7 +16,7 @@ class SaleService {
             ]);
             $total = 0;
             foreach ($items as $pid => $qty) {
-                $p = Product::lockForUpdate()->findOrFail($pid);   // harga & stok dari DB, bukan dari client
+                $p = Product::lockForUpdate()->findOrFail($pid);
                 $qty = (int)$qty;
                 if ($p->stock < $qty) throw ValidationException::withMessages(['items' => "Stok {$p->name} tidak cukup."]);
                 $p->decrement('stock', $qty);

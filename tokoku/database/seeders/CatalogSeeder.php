@@ -11,8 +11,6 @@ class CatalogSeeder extends Seeder
     public function run(): void
     {
         $faker = \Faker\Factory::create('id_ID');
-
-        // nama => harga jual (Rp); harga beli & stok dibuat acak oleh Faker
         $catalog = [
             'Sembako' => [
                 'Beras Premium 5 kg' => 72000, 'Minyak Goreng 2 L' => 38000, 'Gula Pasir 1 kg' => 17500,

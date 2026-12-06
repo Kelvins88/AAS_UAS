@@ -6,17 +6,12 @@ use App\Models\{Payment, Product, Purchase, Sale, User};
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Carbon;
 
-/**
- * Data transaksi contoh 30 hari terakhir agar dashboard & laporan PDF terisi.
- * Stok tidak dikurangi di sini supaya katalog tetap terlihat penuh.
- */
 class DemoDataSeeder extends Seeder
 {
     public function run(): void
     {
         $faker = \Faker\Factory::create('id_ID');
 
-        // 12 customer tambahan (password sama untuk demo)
         $customers = collect([User::where('email', 'customer@tokoku.test')->first()]);
         for ($i = 0; $i < 12; $i++) {
             $u = new User([
@@ -25,7 +20,7 @@ class DemoDataSeeder extends Seeder
                 'password' => 'Passw0rd!23',
             ]);
             $u->role = 'customer';
-            $u->is_active = $i !== 11; // satu akun nonaktif untuk uji A07
+            $u->is_active = $i !== 11;
             $u->save();
             $customers->push($u);
         }
@@ -33,7 +28,6 @@ class DemoDataSeeder extends Seeder
         $staff = User::whereIn('role', ['admin', 'pegawai'])->get();
         $products = Product::all();
 
-        // Pembelian dari supplier
         foreach (range(1, 6) as $n) {
             $at = Carbon::now()->subDays($faker->numberBetween(1, 30))->setTime($faker->numberBetween(8, 16), $faker->numberBetween(0, 59));
             $p = new Purchase(['user_id' => $staff->random()->id, 'supplier' => $faker->company(), 'total' => 0]);
@@ -47,7 +41,6 @@ class DemoDataSeeder extends Seeder
             $p->total = $total; $p->save();
         }
 
-        // Penjualan kasir (langsung, lunas) dan PO customer (berbagai status)
         foreach (range(1, 40) as $n) {
             $isPo = $faker->boolean(40);
             $at = Carbon::now()->subDays($faker->numberBetween(0, 30))->setTime($faker->numberBetween(8, 20), $faker->numberBetween(0, 59));

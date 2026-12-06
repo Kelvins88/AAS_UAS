@@ -12,7 +12,6 @@ class DatabaseSeeder extends Seeder
 
     public function run(): void
     {
-        // Akun demo tiap role (role & is_active di-set manual, bukan mass assignment)
         foreach ([['Admin', 'admin@tokoku.test', 'admin'], ['Pegawai', 'pegawai@tokoku.test', 'pegawai'], ['Customer', 'customer@tokoku.test', 'customer']] as [$n, $e, $r]) {
             $u = new User(['name' => $n, 'email' => $e, 'password' => 'Passw0rd!23']);
             $u->role = $r;
@@ -21,8 +20,8 @@ class DatabaseSeeder extends Seeder
         }
 
         $this->call([
-            CatalogSeeder::class,      // kategori + barang
-            DemoDataSeeder::class,     // customer (Faker), pembelian, penjualan, PO, pembayaran
+            CatalogSeeder::class,
+            DemoDataSeeder::class,
         ]);
     }
 }

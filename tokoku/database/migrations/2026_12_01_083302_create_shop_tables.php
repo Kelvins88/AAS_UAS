@@ -39,7 +39,7 @@ return new class extends Migration
         Schema::create('payments', function (Blueprint $t) {
             $t->id(); $t->foreignId('sale_id')->constrained()->cascadeOnDelete();
             $t->string('method'); $t->unsignedBigInteger('amount');
-            $t->string('proof')->nullable(); $t->string('status'); // menunggu | diterima | ditolak
+            $t->string('proof')->nullable(); $t->string('status'); 
             $t->timestamps();
         });
     }

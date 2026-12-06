@@ -13,7 +13,7 @@ class OrderController extends Controller {
         return redirect()->route('orders.show', $sale)->with('ok', 'PO dibuat. Silakan lakukan pembayaran.');
     }
     public function show(Request $r, Sale $sale) {
-        abort_unless($sale->customer_id === $r->user()->id, 403);   // cegah IDOR
+        abort_unless($sale->customer_id === $r->user()->id, 403);
         return view('orders.show', ['sale' => $sale->load('items.product','payments')]);
     }
 }

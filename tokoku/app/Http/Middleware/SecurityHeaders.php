@@ -6,9 +6,6 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Vite;
 use Symfony\Component\HttpFoundation\Response;
 
-/**
- * A05 Security Misconfiguration: header keamanan di setiap response web.
- */
 class SecurityHeaders {
     public function handle(Request $request, Closure $next): Response {
         $res = $next($request);
@@ -19,9 +16,8 @@ class SecurityHeaders {
         $h->set('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
         $h->set('Cross-Origin-Opener-Policy', 'same-origin');
         $h->remove('X-Powered-By');
-        if (! headers_sent()) header_remove('X-Powered-By'); // header ini ditambahkan oleh PHP (expose_php), bukan Laravel
+        if (! headers_sent()) header_remove('X-Powered-By');
 
-        // CSP ketat: tanpa inline script & tanpa eval. Dilewati saat `npm run dev` (Vite hot reload).
         if (! Vite::isRunningHot()) {
             $h->set('Content-Security-Policy', implode('; ', [
                 "default-src 'self'",
